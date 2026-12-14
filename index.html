@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <title>Nilufar Shoes</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Unbounded:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="tabbar-on">
+  <main id="app">
+    <!-- Pastki menyu bo'limlari -->
+    <section class="view" id="view-home"></section>
+    <section class="view" id="view-catalog" hidden></section>
+    <section class="view" id="view-favorites" hidden></section>
+    <section class="view" id="view-cart" hidden></section>
+    <section class="view" id="view-profile" hidden></section>
+
+    <!-- Ichki sahifalar -->
+    <section class="view" id="view-list" hidden></section>
+
+    <section class="view" id="view-search" hidden>
+      <header class="view-head">
+        <button class="back" type="button" data-back data-i18n-aria="back" aria-label="Orqaga">
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <label class="search-field">
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <input class="search-input" id="search-input" type="search" autocomplete="off" enterkeyhint="search" data-i18n-ph="search_placeholder" data-i18n-aria="search_placeholder">
+        </label>
+      </header>
+      <div id="search-results" aria-live="polite"></div>
+    </section>
+
+    <section class="view" id="view-product" hidden></section>
+
+    <section class="view" id="view-checkout" hidden>
+      <header class="view-head">
+        <button class="back" type="button" data-back data-i18n-aria="back" aria-label="Orqaga">
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <h1 data-i18n="checkout_title">Rasmiylashtirish</h1>
+      </header>
+
+      <form id="checkout-form" novalidate>
+        <div class="form-card">
+          <div class="field" id="field-name">
+            <label for="f-name" data-i18n="f_name">Ismingiz</label>
+            <input class="input" id="f-name" name="name" autocomplete="name" maxlength="64" enterkeyhint="next">
+            <p class="field-error" id="e-name"></p>
+          </div>
+          <div class="field" id="field-phone">
+            <label for="f-phone" data-i18n="f_phone">Telefon raqam</label>
+            <input class="input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67" maxlength="17" enterkeyhint="next">
+            <p class="field-error" id="e-phone"></p>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <fieldset class="field">
+            <legend data-i18n="f_delivery">Qabul qilish usuli</legend>
+            <div class="radio-seg">
+              <label><input type="radio" name="delivery" value="courier" checked><span data-i18n="courier">Kuryer orqali</span></label>
+              <label><input type="radio" name="delivery" value="pickup"><span data-i18n="pickup">Do‘kondan olib ketish</span></label>
+            </div>
+          </fieldset>
+          <div class="field" id="field-address">
+            <label for="f-address" data-i18n="f_address">Manzil</label>
+            <textarea class="input" id="f-address" name="address" rows="2" maxlength="200" data-i18n-ph="address_ph"></textarea>
+            <p class="field-error" id="e-address"></p>
+          </div>
+          <p class="pickup-info" id="pickup-info" hidden></p>
+        </div>
+
+        <div class="form-card">
+          <fieldset class="field">
+            <legend data-i18n="f_payment">To‘lov usuli</legend>
+            <div class="radio-seg">
+              <label><input type="radio" name="payment" value="cash" checked><span data-i18n="cash">Naqd pul</span></label>
+              <label><input type="radio" name="payment" value="card"><span data-i18n="card">Karta (Click, Payme)</span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="form-card">
+          <div class="field">
+            <label for="f-note"><span data-i18n="f_note">Izoh</span> <span class="optional">(<span data-i18n="optional">ixtiyoriy</span>)</span></label>
+            <textarea class="input" id="f-note" name="note" rows="2" maxlength="300" data-i18n-ph="note_ph"></textarea>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <ul class="co-items" id="co-items"></ul>
+          <dl class="totals" id="checkout-totals"></dl>
+        </div>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section class="view" id="view-orders" hidden></section>
+
+    <section class="view success" id="view-success" hidden>
+      <svg class="bloom" viewBox="0 0 120 120" aria-hidden="true">
+        <path class="bloom-pad" d="M60 84 L75.05 63.32 A44 22 0 1 0 91.11 68.44 Z"/>
+        <g>
+          <path class="petal petal-outer" style="--r:-58deg" d="M60 80 C51 66 51 48 60 34 C69 48 69 66 60 80 Z"/>
+          <path class="petal petal-outer" style="--r:58deg" d="M60 80 C51 66 51 48 60 34 C69 48 69 66 60 80 Z"/>
+          <path class="petal petal-mid" style="--r:-29deg" d="M60 80 C51 66 51 46 60 30 C69 46 69 66 60 80 Z"/>
+          <path class="petal petal-mid" style="--r:29deg" d="M60 80 C51 66 51 46 60 30 C69 46 69 66 60 80 Z"/>
+          <path class="petal petal-inner" style="--r:0deg" d="M60 80 C50 64 50 44 60 26 C70 44 70 64 60 80 Z"/>
+        </g>
+      </svg>
+      <h1 id="success-title"></h1>
+      <p id="success-text"></p>
+      <p class="demo-note" id="success-demo" data-i18n="demo_note" hidden></p>
+    </section>
+  </main>
+
+  <!-- Pastki menyu -->
+  <nav class="tabbar" id="tabbar">
+    <div class="tabbar-inner">
+      <button class="tab" type="button" data-tab="home" data-i18n-aria="tab_home" aria-label="Bosh sahifa">
+        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 19.5c-3.2-2.7-3.2-8 0-12 3.2 4 3.2 9.3 0 12Z"/><path d="M12 19.5c-4.4-.3-7.3-3.4-8.2-7.4 3.4.6 6.3 3 8.2 7.4Z"/><path d="M12 19.5c4.4-.3 7.3-3.4 8.2-7.4-3.4.6-6.3 3-8.2 7.4Z"/></svg>
+      </button>
+      <button class="tab" type="button" data-tab="catalog" data-i18n-aria="tab_catalog" aria-label="Katalog">
+        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>
+      </button>
+      <button class="tab" type="button" data-tab="favorites" data-i18n-aria="tab_favorites" aria-label="Sevimlilar">
+        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S3.5 15.6 3.5 9.6A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8.5 2.6c0 6-8.5 10.9-8.5 10.9Z"/></svg>
+      </button>
+      <button class="tab" type="button" data-tab="cart" id="tab-cart" data-i18n-aria="tab_cart" aria-label="Savat">
+        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>
+        <span class="badge" id="cart-badge" hidden>0</span>
+      </button>
+      <button class="tab" type="button" data-tab="profile" data-i18n-aria="tab_profile" aria-label="Profil">
+        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <div class="actionbar" id="actionbar" hidden>
+    <button class="btn" id="action-btn" type="button"></button>
+  </div>
+
+  <button class="to-top" id="to-top" type="button" data-i18n-aria="to_top" aria-label="Yuqoriga">
+    <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+
+  <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div id="sheet-body"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/shoes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

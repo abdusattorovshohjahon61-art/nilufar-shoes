@@ -1,0 +1,217 @@
+{
+  "shop": {
+    "name": "Nilufar Shoes",
+    "phone": "+998 90 000 00 00",
+    "address": "Do‘kon manzili (catalog.json faylida o‘zgartiring)",
+    "hours": "09:00–20:00",
+    "telegram": "",
+    "deliveryFee": 25000,
+    "freeDeliveryFrom": 500000,
+    "deliveryDays": "1–2"
+  },
+  "categories": [
+    { "id": "women", "title": "Ayollar", "title_ru": "Женщинам", "title_en": "Women" },
+    { "id": "men", "title": "Erkaklar", "title_ru": "Мужчинам", "title_en": "Men" },
+    { "id": "kids", "title": "Bolalar", "title_ru": "Детям", "title_en": "Kids" },
+    { "id": "sport", "title": "Sport", "title_ru": "Спорт", "title_en": "Sport" }
+  ],
+  "products": [
+    {
+      "id": "w-heel-nafis",
+      "name": "Lak tufli «Nafis»",
+      "name_ru": "Лаковые туфли «Нафис»",
+      "name_en": "Nafis patent heels",
+      "categories": ["women"],
+      "shape": "heel",
+      "price": 420000,
+      "oldPrice": 490000,
+      "hit": true,
+      "colors": [
+        { "name": "Qora", "name_ru": "Чёрный", "name_en": "Black", "hex": "#1E1B1C" },
+        { "name": "Pudra", "name_ru": "Пудровый", "name_en": "Powder", "hex": "#E3B9A9" },
+        { "name": "Qizil", "name_ru": "Красный", "name_en": "Red", "hex": "#A8233A" }
+      ],
+      "sizes": [36, 37, 38, 39, 40],
+      "soldOut": [40],
+      "image": "",
+      "description": "Lak charm, ichki qismi tabiiy charmdan. 8 sm barqaror poshna to‘y va bayramlarda kun bo‘yi qulay.",
+      "description_ru": "Лаковая кожа, внутри натуральная кожа. Устойчивый каблук 8 см удобен весь день на свадьбах и праздниках.",
+      "description_en": "Patent leather with a genuine leather lining. The stable 8 cm heel stays comfortable all day at weddings and celebrations."
+    },
+    {
+      "id": "w-boot-ayoz",
+      "name": "Qishki etik «Ayoz»",
+      "name_ru": "Зимние сапоги «Аёз»",
+      "name_en": "Ayoz winter boots",
+      "categories": ["women"],
+      "shape": "boot",
+      "price": 690000,
+      "isNew": true,
+      "colors": [
+        { "name": "Qora", "name_ru": "Чёрный", "name_en": "Black", "hex": "#1F1D1D" },
+        { "name": "Jigarrang", "name_ru": "Коричневый", "name_en": "Brown", "hex": "#6B4430" }
+      ],
+      "sizes": [36, 37, 38, 39, 40],
+      "image": "",
+      "description": "Ichi tabiiy mo‘ynali, taglik qor va muzda sirpanmaydi. −25 °C gacha issiq saqlaydi.",
+      "description_ru": "Внутри натуральный мех, подошва не скользит по снегу и льду. Сохраняет тепло до −25 °C.",
+      "description_en": "Natural fur lining and a sole that grips on snow and ice. Keeps feet warm down to −25 °C."
+    },
+    {
+      "id": "w-snk-bahor",
+      "name": "Krossovka «Bahor»",
+      "name_ru": "Кроссовки «Бахор»",
+      "name_en": "Bahor sneakers",
+      "categories": ["women", "sport"],
+      "shape": "sneaker",
+      "price": 359000,
+      "isNew": true,
+      "hit": true,
+      "colors": [
+        { "name": "Oq", "name_ru": "Белый", "name_en": "White", "hex": "#F4F3EF" },
+        { "name": "Pushti", "name_ru": "Розовый", "name_en": "Pink", "hex": "#F0B6C4" }
+      ],
+      "sizes": [36, 37, 38, 39, 40],
+      "image": "",
+      "description": "Yengil to‘rli ustki qism havo o‘tkazadi. Kundalik yurish va fitnes uchun.",
+      "description_ru": "Лёгкий сетчатый верх пропускает воздух. Для прогулок и фитнеса.",
+      "description_en": "A light mesh upper that lets air through. For everyday walking and fitness."
+    },
+    {
+      "id": "w-flat-yengil",
+      "name": "Balerina «Yengil»",
+      "name_ru": "Балетки «Енгил»",
+      "name_en": "Yengil ballet flats",
+      "categories": ["women"],
+      "shape": "flat",
+      "price": 245000,
+      "colors": [
+        { "name": "Bej", "name_ru": "Бежевый", "name_en": "Beige", "hex": "#D9C2A3" },
+        { "name": "Oq", "name_ru": "Белый", "name_en": "White", "hex": "#F3F1EC" },
+        { "name": "Qora", "name_ru": "Чёрный", "name_en": "Black", "hex": "#222222" }
+      ],
+      "sizes": [36, 37, 38, 39, 40, 41],
+      "image": "",
+      "description": "Yumshoq charm va egiluvchan taglik. Ishga ham, sayrga ham mos.",
+      "description_ru": "Мягкая кожа и гибкая подошва. Подходят и для работы, и для прогулок.",
+      "description_en": "Soft leather and a flexible sole. Good for work and for walks."
+    },
+    {
+      "id": "w-heel-malika",
+      "name": "Tufli «Malika»",
+      "name_ru": "Туфли «Малика»",
+      "name_en": "Malika pumps",
+      "categories": ["women"],
+      "shape": "heel",
+      "price": 375000,
+      "colors": [
+        { "name": "Bej", "name_ru": "Бежевый", "name_en": "Beige", "hex": "#CFAE8E" },
+        { "name": "Qora", "name_ru": "Чёрный", "name_en": "Black", "hex": "#1E1B1C" }
+      ],
+      "sizes": [36, 37, 38, 39, 40],
+      "soldOut": [36],
+      "image": "",
+      "description": "5 sm o‘rtacha poshna, nozik uchli shakl. Ofis va kechki tadbirlar uchun.",
+      "description_ru": "Средний каблук 5 см и изящный острый носок. Для офиса и вечерних мероприятий.",
+      "description_en": "A mid 5 cm heel and a slim pointed toe. For the office and evening events."
+    },
+    {
+      "id": "m-boot-sardor",
+      "name": "Botinka «Sardor»",
+      "name_ru": "Ботинки «Сардор»",
+      "name_en": "Sardor leather boots",
+      "categories": ["men"],
+      "shape": "boot",
+      "price": 640000,
+      "oldPrice": 720000,
+      "hit": true,
+      "colors": [
+        { "name": "Qora", "name_ru": "Чёрный", "name_en": "Black", "hex": "#1F1D1D" },
+        { "name": "Jigarrang", "name_ru": "Коричневый", "name_en": "Brown", "hex": "#5A3A28" }
+      ],
+      "sizes": [40, 41, 42, 43, 44, 45],
+      "soldOut": [45],
+      "image": "",
+      "description": "Tabiiy charm, ichi jun bilan isitilgan. Qalin rezina taglik.",
+      "description_ru": "Натуральная кожа, утеплены шерстью. Толстая резиновая подошва.",
+      "description_en": "Genuine leather with a wool lining. Thick rubber sole."
+    },
+    {
+      "id": "m-flat-ofis",
+      "name": "Klassik tufli «Ofis»",
+      "name_ru": "Классические туфли «Офис»",
+      "name_en": "Ofis classic loafers",
+      "categories": ["men"],
+      "shape": "flat",
+      "price": 480000,
+      "colors": [
+        { "name": "Qora", "name_ru": "Чёрный", "name_en": "Black", "hex": "#1E1B1C" },
+        { "name": "To‘q jigarrang", "name_ru": "Тёмно-коричневый", "name_en": "Dark brown", "hex": "#4A2E21" }
+      ],
+      "sizes": [39, 40, 41, 42, 43, 44, 45],
+      "image": "",
+      "description": "Silliq charm, bog‘ichsiz. Kostyum bilan ham, kundalik kiyim bilan ham mos.",
+      "description_ru": "Гладкая кожа, без шнурков. Подходят и к костюму, и к повседневной одежде.",
+      "description_en": "Smooth leather, no laces. Work with a suit and with everyday clothes."
+    },
+    {
+      "id": "m-snk-marafon",
+      "name": "Krossovka «Marafon»",
+      "name_ru": "Кроссовки «Марафон»",
+      "name_en": "Marafon running shoes",
+      "categories": ["men", "sport"],
+      "shape": "sneaker",
+      "price": 410000,
+      "oldPrice": 460000,
+      "hit": true,
+      "colors": [
+        { "name": "Kulrang", "name_ru": "Серый", "name_en": "Grey", "hex": "#8E959A" },
+        { "name": "Qora", "name_ru": "Чёрный", "name_en": "Black", "hex": "#23262A" }
+      ],
+      "sizes": [40, 41, 42, 43, 44, 45],
+      "image": "",
+      "description": "Amortizatsiyali taglik. Yugurish va uzoq yurish uchun.",
+      "description_ru": "Амортизирующая подошва. Для бега и долгих прогулок.",
+      "description_en": "A cushioned sole. For running and long walks."
+    },
+    {
+      "id": "k-snk-quvnoq",
+      "name": "Bolalar krossovkasi «Quvnoq»",
+      "name_ru": "Детские кроссовки «Кувнок»",
+      "name_en": "Quvnoq kids’ sneakers",
+      "categories": ["kids", "sport"],
+      "shape": "sneaker",
+      "price": 189000,
+      "hit": true,
+      "colors": [
+        { "name": "Ko‘k", "name_ru": "Синий", "name_en": "Blue", "hex": "#4A7FC1" },
+        { "name": "Pushti", "name_ru": "Розовый", "name_en": "Pink", "hex": "#EE9AB2" }
+      ],
+      "sizes": [26, 27, 28, 29, 30, 31, 32, 33],
+      "soldOut": [26],
+      "image": "",
+      "description": "Yopishqoq tasmali, bola o‘zi kiya oladi. Yengil va egiluvchan.",
+      "description_ru": "На липучках, ребёнок наденет сам. Лёгкие и гибкие.",
+      "description_en": "Hook-and-loop straps, so kids can put them on alone. Light and flexible."
+    },
+    {
+      "id": "k-boot-momiq",
+      "name": "Bolalar etigi «Momiq»",
+      "name_ru": "Детские сапоги «Момик»",
+      "name_en": "Momiq kids’ boots",
+      "categories": ["kids"],
+      "shape": "boot",
+      "price": 259000,
+      "isNew": true,
+      "colors": [
+        { "name": "Qizil", "name_ru": "Красный", "name_en": "Red", "hex": "#B23A3A" },
+        { "name": "Ko‘k", "name_ru": "Синий", "name_en": "Blue", "hex": "#2F4E7A" }
+      ],
+      "sizes": [24, 25, 26, 27, 28, 29, 30, 31],
+      "image": "",
+      "description": "Ustki qismi suv o‘tkazmaydi, ichi momiq mo‘ynali.",
+      "description_ru": "Верх не промокает, внутри мягкий мех.",
+      "description_en": "A waterproof upper with a soft fur lining."
+    }
+  ]
+}
