@@ -14,4 +14,8 @@ window.SHOP_CONFIG = {
   // To'ldirilsa, mahsulot sahifasida «Ulashish» tugmasi chiqadi va havola shu mahsulotni ochadi.
   // Havoladan ochilgan do'kondan buyurtma berish uchun apiUrl ham to'ldirilgan bo'lishi kerak.
   shareUrl: '',
+
+  // Botning username'i (@ belgisisiz). Do'kon chatdagi menyu tugmasidan ochilganda buyurtmani
+  // yuborish uchun mijoz shu botga o'tkaziladi va bot «Buyurtmani yuborish» tugmasini beradi.
+  botUsername: 'NIlufarshoesbot',
 };

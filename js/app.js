@@ -8,7 +8,7 @@
   const tgv = (v) => IN_TG && typeof tg.isVersionAtLeast === 'function' && tg.isVersionAtLeast(v);
   const tgUser = IN_TG && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
 
-  const CFG = Object.assign({ catalogUrl: 'catalog.json', apiUrl: '', shareUrl: '' }, window.SHOP_CONFIG || {});
+  const CFG = Object.assign({ catalogUrl: 'catalog.json', apiUrl: '', shareUrl: '', botUsername: '' }, window.SHOP_CONFIG || {});
   const KEYS = {
     cart: 'nilufar.cart.v1',
     customer: 'nilufar.customer.v1',
@@ -724,6 +724,12 @@
     if (!f.name.value) f.name.value = saved.name || (tgUser ? [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ') : '');
     if (!f.phone.value && saved.phone) f.phone.value = formatPhone(saved.phone);
     if (!f.address.value && saved.address) f.address.value = saved.address;
+    if (saved.noteDraft !== undefined) {
+      // Menyu tugmasidan botga o'tishda yozilgan izoh
+      if (!f.note.value) f.note.value = saved.noteDraft;
+      const { noteDraft, ...rest } = saved;
+      store.set(KEYS.customer, rest);
+    }
     if (!choicesFilled) {
       choicesFilled = true;
       if (saved.delivery) f.delivery.value = saved.delivery;
@@ -863,7 +869,16 @@
       return;
     }
 
-    // 3) Menyu tugmasidan ochilgan, lekin server sozlanmagan
+    // 3) Menyu tugmasidan ochilgan, server yo'q: mijozni botga o'tkazamiz. Bot buyurtma tugmasini
+    //    yuboradi, u do'konni rasmiylashtirish sahifasida ochadi (savat va ma'lumotlar saqlanadi).
+    if (IN_TG && queryId && CFG.botUsername) {
+      store.set(KEYS.customer, { ...(store.get(KEYS.customer, {}) || {}), noteDraft: data.note || '' });
+      haptic('success');
+      try { tg.disableClosingConfirmation(); } catch (e) {}
+      tg.openTelegramLink('https://t.me/' + encodeURIComponent(CFG.botUsername) + '?start=checkout-' + lang);
+      setTimeout(() => tg.close(), 400);
+      return;
+    }
     if (IN_TG && queryId) {
       showFormError(t('err_use_button'));
       haptic('error');
@@ -1362,6 +1377,12 @@
       const sp = IN_TG && tg.initDataUnsafe ? tg.initDataUnsafe.start_param : new URLSearchParams(location.search).get('product');
       if (sp && state.byId.has(sp)) {
         state.stack = [{ v: 'home', p: {} }, { v: 'product', p: { id: sp, color: 0, size: null } }];
+      }
+      // Bot yuborgan «Buyurtmani yuborish» tugmasi: to'g'ridan-to'g'ri rasmiylashtirishga
+      if (new URLSearchParams(location.search).get('go') === 'checkout') {
+        state.stack = selLines().length
+          ? [{ v: 'cart', p: {} }, { v: 'checkout', p: {} }]
+          : [{ v: 'cart', p: {} }];
       }
     }
     updateBadge();
